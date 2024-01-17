@@ -1,4 +1,4 @@
-For this strategy we will need to download the fonts and transform the html during build time.
+For this strategy we will need to download the fonts and transform the html during build time. In this example we use [`@web/rollup-plugin-html`](https://modern-web.dev/docs/building/rollup-plugin-html/), however you can use any html transformation logic you want:
 
 `rollup.config.js`:
 ```js
