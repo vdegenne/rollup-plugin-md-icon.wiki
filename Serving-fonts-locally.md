@@ -10,19 +10,17 @@ const DEV = process.env.NODE_ENV == 'DEV';
 export default {
   plugins: [
     DEV
-      ? []
-      : mdIcon({
-          symbols: {}
-        }),
-    html({
-      transformHtml: (html) =>
-        DEV
-          ? html // unchanged
-          : replaceSymbolsLink(
-              html,
-              '<link rel="stylesheet" href="/material-symbols.css">'
-            )
-    }),
+      ? html()
+      : [
+          mdIcon({ symbols: {} }),
+          html({
+            transformHtml: (html) =>
+              replaceSymbolsLink(
+                html,
+                '<link rel="stylesheet" href="/material-symbols.css">',
+              ),
+          }),
+        ],
   ],
 };
 ```
