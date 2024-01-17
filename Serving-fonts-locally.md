@@ -35,7 +35,7 @@ export default {
 Using `DEV` environment variable in this configuration prevents the page from sending new requests to fonts.googleapis.com every time new icons are added or deleted during development (we only download and transform html during real build time).
 
 <details>
-  <summary>Downloading fonts during development</summary>
+  <summary>Downloading fonts during development</summary><br>
 
 If you don't mind sending too much requests then you can simplify the above configuration to:
 ```js
