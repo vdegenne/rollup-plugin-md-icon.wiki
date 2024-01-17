@@ -27,7 +27,7 @@ export default {
 };
 ```
 Setting `symbols` to an empty object is enough to instruct the plugin to download the fonts locally.  
-Using `DEV` environment variable in this configuration allows us to use an all-in-one symbols stylesheet for during development. We only download and transform html during actual build time.
+Using `DEV` environment variable in this configuration allows us to use an [all-in-one symbols stylesheet](https://github.com/vdegenne/rollup-plugin-md-icon/wiki/During-development) during development. We only download and transform html during actual build time.
 
 <details>
   <summary>Downloading fonts during development</summary><br>
