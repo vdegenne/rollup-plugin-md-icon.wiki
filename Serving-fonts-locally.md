@@ -34,7 +34,22 @@ export default {
 
 Using `DEV` environment variable in this configuration prevents the page from sending new requests to fonts.googleapis.com every time new icons are added or deleted during development (we only download and transform html during real build time).
 
-### Downloading fonts during development
+### `mdIconDownload()`
+
+Downloading font files has been isolated to its own plugin entry to allow more configuration freedom.
+By default files are downloaded under `public` directory:
+- `public/material-symbols.css`: The stylesheet to include in your page to download the font.
+- `public/material-symbols.woff2`: The font containing the set of icons you use.
+
+You can customize the paths respectively, e.g.:
+```js
+mdIconDownload({
+  stylesheetPath: 'www/symbols.css',
+  fontPath: 'www/symbols.woff2'
+})
+```
+
+## Downloading fonts during development
 
 If you don't mind sending too much requests then you can simplify the above configuration to:
 ```js
@@ -55,4 +70,4 @@ and change the link in your `index.html`:
 ```
 However this is not recommended for two reasons:
   - This can send too much requests over the network.
-  - The browser will not always update the font, which means you'll have to manually hard reload the page too see the new icons.
+  - The browser will not always update the font, which means you'll have to manually hard reload the page to see the new icons.
