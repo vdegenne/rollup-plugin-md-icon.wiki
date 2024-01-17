@@ -19,4 +19,4 @@ ln -s ../node_modules/rollup-plugin-md-icon/all-symbols .
 </head>
 ```
 
-This link will need to be converted for production, you can use your own logic but the plugin exports transformation helpers that can be used for simplicity, all you need to do for now is to add `id="symbols"` attribute on the tag.
+This link will need to be converted for production, you can use your own logic but the plugin exports [transformation helpers](https://github.com/vdegenne/rollup-plugin-md-icon/wiki/Transformers) that can be used for simplicity, all you need to do for now is to add `id="symbols"` attribute on the tag.
