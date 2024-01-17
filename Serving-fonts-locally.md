@@ -29,7 +29,7 @@ export default {
 };
 ```
 Setting `symbols` to an empty object is enough to instruct the plugin to download the fonts locally.  
-Using `DEV` environment variable in this configuration allows us to use a all-in-one general stylesheet for during development. We only download and transform html during actual build time.
+Using `DEV` environment variable in this configuration allows us to use an all-in-one symbols stylesheet for during development. We only download and transform html during actual build time.
 
 <details>
   <summary>Downloading fonts during development</summary><br>
@@ -49,7 +49,7 @@ export default {
 and change the link in your `index.html`:
 ```html
 <head>
-  <link rel="stylesheet" href="/material-symbols.css" />
+  <link rel="stylesheet" href="/material-symbols.css">
 </head>
 ```
 However this is not recommended for two reasons:
@@ -60,8 +60,8 @@ However this is not recommended for two reasons:
 ### `symbols: {}`
 
 By default files are downloaded under `dist` directory:
-- `dist/material-symbols.css`: The stylesheet to include in your page to download the font.
-- `dist/material-symbols.woff2`: The font containing the set of icons you use.
+- `dist/material-symbols.css`: The stylesheet to include in your page to load the font.
+- `dist/material-symbols.woff2`: The font containing the set of icons your app needs.
 
 You can customize the paths respectively, e.g.:
 ```js
