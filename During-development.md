@@ -15,6 +15,6 @@ Here's what you should have in your `index.html`:
 </head>
 ```
 
-⚠️ Notice the `id="symbols"` attribute which is **required** so the plugin understands that this link needs to be minified later!
+⚠️ Notice the `id="symbols"` attribute which is **required** so the plugin understands that this link needs to be minified!
 
 _(There is also a local stylesheet you can use when [Working offline](https://github.com/vdegenne/rollup-plugin-md-icon/wiki/Working-offline))_
