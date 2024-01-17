@@ -4,38 +4,17 @@ The main idea is to convert the link in our final html to include only the icons
 import {mdIcon, minifySymbolsLink} from 'rollup-plugin-md-icon';
 import {rollupPluginHTML as html} from '@web/rollup-plugin-html';
 
+const DEV = process.env.NODE_ENV == 'DEV';
+
 export default {
   plugins: [
-    mdIcon(),
+    DEV ? [] : mdIcon(),
     html({
-      transformHtml: minifySymbolsLink
+      transformHtml: (html) => (DEV ? html : minifySymbolsLink(html))
     })
   ]
 }
 ```
 
-### Preventing too much requests during development
-
-If you use Rollup in watch mode during development (`rollup -cw`), then using the configuration above will update the stylesheet link every time you add or remove icons. It means your browser will send a new request to googleapis.com servers to cache the new version.
-You can avoid that using an environment variable:
-
-`rollup.config.js`:
-```js
-import {mdIcon, minifySymbolsLink} from 'rollup-plugin-md-icon';
-import {rollupPluginHTML as html} from '@web/rollup-plugin-html';
-
-const DEV = process.env.NODE_ENV == 'DEV';
-
-export default {
-  plugins: [
-    mdIcon(),
-    html({
-      transformHtml: (html) => {
-        return DEV ? html : minifySymbolsLink(html);
-      },
-    }),
-  ],
-};
-```
-
-Now you can have a peace of mind dev'ing with `NODE_ENV=DEV rollup -cw` and building with `rollup -c`
+You can use `NODE_ENV=DEV rollup -cw` for development and `rollup -c` for building.  
+The environment variable allows us to use a [all-in-one symbols stylesheet](https://github.com/vdegenne/rollup-plugin-md-icon/wiki/During-development) only during development and minify the link at build time.
