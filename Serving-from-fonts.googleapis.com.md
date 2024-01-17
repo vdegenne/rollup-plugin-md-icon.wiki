@@ -8,10 +8,9 @@ const DEV = process.env.NODE_ENV == 'DEV';
 
 export default {
   plugins: [
-    DEV ? [] : mdIcon(),
-    html({
-      transformHtml: (html) => (DEV ? html : minifySymbolsLink(html))
-    })
+    DEV
+      ? html() // no plugin, no transformation during dev
+      : [mdIcon(), html({ transformHtml: minifySymbolsLink })]
   ]
 }
 ```
