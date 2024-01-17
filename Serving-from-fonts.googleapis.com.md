@@ -14,7 +14,7 @@ export default {
 }
 ```
 
-#### Preventing too much requests during development
+### Preventing too much requests during development
 
 If you use Rollup in watch mode during development (`rollup -cw`), then using the configuration above will update the stylesheet link every time you add or remove icons. It means your browser will send a new request to googleapis.com servers to cache the new version.
 You can avoid that using an environment variable:
