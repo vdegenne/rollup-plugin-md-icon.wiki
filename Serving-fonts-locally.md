@@ -11,20 +11,18 @@ export default {
   plugins: [
     DEV
       ? []
-      : [
-          mdIcon({
-            symbols: {}
-          }),
-          html({
-            transformHtml: (html) => {
-              if (DEV) return html;
-              return replaceSymbolsLink(
-                html,
-                '<link rel="stylesheet" href="/material-symbols.css">',
-              );
-            },
-          }),
-        ],
+      : mdIcon({
+          symbols: {}
+        }),
+    html({
+      transformHtml: (html) =>
+        DEV
+          ? html // unchanged
+          : replaceSymbolsLink(
+              html,
+              '<link rel="stylesheet" href="/material-symbols.css">'
+            )
+    }),
   ],
 };
 ```
