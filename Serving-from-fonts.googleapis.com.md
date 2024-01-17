@@ -19,19 +19,7 @@ export default {
 If you use Rollup in watch mode during development (`rollup -cw`), then using the configuration above will update the stylesheet link every time you add or remove icons. It means your browser will send a new request to googleapis.com servers to cache the new version.
 You can avoid that using an environment variable:
 
-Make sure to serve all icons font during dev:
-`index.html`:
-```html
-<head>
-  <link
-    id="symbols"
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
-  />
-</head>
-```
-
-Then in `rollup.config.js`:
+`rollup.config.js`:
 ```js
 import {mdIcon, minifySymbolsLink} from 'rollup-plugin-md-icon';
 import {rollupPluginHTML as html} from '@web/rollup-plugin-html';
